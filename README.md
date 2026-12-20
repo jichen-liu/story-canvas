@@ -119,3 +119,45 @@ npm run server                                        # 或 node server/index.cj
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。核心功能永久免费，商用请保留版权声明。
+
+## 仓库与推送
+
+私有仓库：https://github.com/chenchenxuxu1314/story-canvas
+
+新机器拉代码：
+
+```bash
+git clone https://github.com/chenchenxuxu1314/story-canvas.git
+cd story-canvas
+npm install
+```
+
+日常提交推送（在 `story-canvas` 目录里）：
+
+```bash
+git add -A
+git commit -m "改了什么"
+git push
+```
+
+第一次推之前要先登录一次 GitHub，任选其一：
+
+```bash
+gh auth login                 # 浏览器或 token 登录，装 GitHub CLI 后用
+git config --global user.name "你的名字"
+git config --global user.email "你的邮箱"
+```
+
+用 token 登录的话（浏览器授权在部分网络下不通）：
+
+```powershell
+Get-Content "$env:TEMP\token.txt" | & "C:\Program Files\GitHub CLI\gh.exe" auth login --with-token
+gh auth setup-git
+```
+
+注意事项：
+
+- `server/config.json`（含上游 Key）、`server/data/`（激活码与额度）、`node_modules/`、`dist/`、`release/` 都在 `.gitignore` 里，`git add -A` 不会带上它们，别用 `git add -f` 强行提交。
+- 打包产物不进仓库，发版时用 `npm run dist` 在本地生成，产物在 `release/`。
+- 小说正文、卖货资料、激活码文档放在仓库目录之外（`d:\小说\五雷轰顶我传成了个笑话\` 下），不随代码上传。
+
