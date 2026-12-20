@@ -122,12 +122,12 @@ MIT，见 [LICENSE](LICENSE)。核心功能永久免费，商用请保留版权�
 
 ## 仓库与推送
 
-私有仓库：https://github.com/chenchenxuxu1314/story-canvas
+私有仓库：https://github.com/jichen-liu/story-canvas
 
 新机器拉代码：
 
 ```bash
-git clone https://github.com/chenchenxuxu1314/story-canvas.git
+git clone https://github.com/jichen-liu/story-canvas.git
 cd story-canvas
 npm install
 ```
