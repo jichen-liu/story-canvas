@@ -1,0 +1,178 @@
+{
+  "id": "sect-tournament",
+  "name": "宗门大比",
+  "description": "报名到引出更高层势力，十段式",
+  "nodes": [
+    {
+      "key": "n1",
+      "type": "plot",
+      "title": "报名受阻",
+      "col": 0,
+      "row": 0,
+      "data": {
+        "kind": "宗门大比",
+        "goal": "拿到参赛资格",
+        "obstacle": "名额早已内定，需要长老举荐",
+        "twist": "举荐他的人是最不待见他的那个",
+        "payoff": "用一桩旧账换来一个名额",
+        "hook": "名单贴出来时，有人被划掉了",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n2",
+      "type": "plot",
+      "title": "被看低",
+      "col": 1,
+      "row": 0,
+      "data": {
+        "kind": "宗门大比",
+        "goal": "尽量别被注意",
+        "obstacle": "抽签撞上种子选手",
+        "twist": "对手赛前被临时换人",
+        "payoff": "全场都等着看他怎么输",
+        "hook": "换上来的人从没在册子上出现过",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n3",
+      "type": "plot",
+      "title": "首轮试探",
+      "col": 2,
+      "row": 0,
+      "data": {
+        "kind": "宗门大比",
+        "goal": "藏拙过关",
+        "obstacle": "对手上来就下死手",
+        "twist": "对方真正想试的是他背后的东西",
+        "payoff": "三招之内结束",
+        "hook": "看台上有人认出了他的招式",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n4",
+      "type": "plot",
+      "title": "对手使诈",
+      "col": 3,
+      "row": 0,
+      "data": {
+        "kind": "宗门大比",
+        "goal": "保住资格",
+        "obstacle": "对手用禁器、下暗手",
+        "twist": "裁判看见了却装没看见",
+        "payoff": "主角当着所有人把证据留了下来",
+        "hook": "身上多了一道解释不清的伤",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n5",
+      "type": "plot",
+      "title": "藏实力",
+      "col": 4,
+      "row": 0,
+      "data": {
+        "kind": "宗门大比",
+        "goal": "赢得难看一点",
+        "obstacle": "越藏越被针对",
+        "twist": "故意输半招反而诱出了对方底牌",
+        "payoff": "赢得刚刚好，不多一分",
+        "hook": "有人当场点破他在藏",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n6",
+      "type": "plot",
+      "title": "连胜",
+      "col": 4,
+      "row": 1,
+      "data": {
+        "kind": "宗门大比",
+        "goal": "稳住连胜",
+        "obstacle": "体力和底牌都快见底",
+        "twist": "越往后赢越轻松",
+        "payoff": "一场比一场干净",
+        "hook": "连胜引来了更高层的注视",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n7",
+      "type": "plot",
+      "title": "强敌现身",
+      "col": 3,
+      "row": 1,
+      "data": {
+        "kind": "宗门大比",
+        "goal": "活下来",
+        "obstacle": "对手境界高出一整阶",
+        "twist": "对方的目的不是赢，是试",
+        "payoff": "主角被逼到必须亮一样东西",
+        "hook": "对方说了一句不属于这场比试的话",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n8",
+      "type": "plot",
+      "title": "破局",
+      "col": 2,
+      "row": 1,
+      "data": {
+        "kind": "反转",
+        "goal": "用规则而不是实力取胜",
+        "obstacle": "对方封死了所有常规解法",
+        "twist": "规则本身有个没人用的漏洞",
+        "payoff": "主角让对手自己出局",
+        "hook": "有人开始当场改规则",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n9",
+      "type": "plot",
+      "title": "排名变化",
+      "col": 1,
+      "row": 1,
+      "data": {
+        "kind": "宗门大比",
+        "goal": "拿到一个能交代的名次",
+        "obstacle": "名次直接决定资源分配",
+        "twist": "排名被人为压了一档",
+        "payoff": "主角要的本来就不是名次",
+        "hook": "压名次的人主动来见他",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n10",
+      "type": "plot",
+      "title": "引出更高层",
+      "col": 0,
+      "row": 1,
+      "data": {
+        "kind": "卷末高潮",
+        "goal": "收尾，把线放出去",
+        "obstacle": "名次带来了不该来的邀请",
+        "twist": "邀请不是给宗门，是给他个人",
+        "payoff": "一句轻描淡写把人挡回去",
+        "hook": "一封来自宗门之外的帖子",
+        "status": "未写"
+      }
+    }
+  ],
+  "edges": [
+    { "from": "n1", "to": "n2", "label": "后续" },
+    { "from": "n2", "to": "n3", "label": "后续" },
+    { "from": "n3", "to": "n4", "label": "后续" },
+    { "from": "n4", "to": "n5", "label": "后续" },
+    { "from": "n5", "to": "n6", "label": "后续" },
+    { "from": "n6", "to": "n7", "label": "后续" },
+    { "from": "n7", "to": "n8", "label": "后续" },
+    { "from": "n8", "to": "n9", "label": "后续" },
+    { "from": "n9", "to": "n10", "label": "后续" }
+  ]
+}

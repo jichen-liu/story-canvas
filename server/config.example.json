@@ -1,0 +1,26 @@
+{
+  "port": 8787,
+  "host": "0.0.0.0",
+  "adminToken": "换成你自己的管理令牌，越乱越好",
+  "dataFile": "data/codes.json",
+  "defaultModel": "deepseek-chat",
+  "rateLimitPerMinute": 30,
+  "timeoutMs": 180000,
+  "streamUsage": true,
+  "upstreams": [
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "apiKey": "sk-填你的上游密钥",
+      "models": ["deepseek-chat", "deepseek-reasoner"]
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问",
+      "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "apiKey": "sk-填你的上游密钥",
+      "models": ["qwen-plus", "qwen-turbo"]
+    }
+  ]
+}

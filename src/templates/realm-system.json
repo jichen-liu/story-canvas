@@ -1,0 +1,173 @@
+{
+  "id": "realm-system",
+  "name": "境界体系（九境十一重）",
+  "description": "九大境界，每境九重，主角可修至十一重",
+  "nodes": [
+    {
+      "key": "r1",
+      "type": "realm",
+      "title": "微明",
+      "col": 0,
+      "row": 0,
+      "data": {
+        "order": "第一境",
+        "core": "气入体，静时能听见自己血脉里有细响",
+        "breakthrough": "静坐七日，引第一缕灵气入丹田，其间不可动念",
+        "lifespan": "六十载",
+        "rep": ""
+      }
+    },
+    {
+      "key": "r2",
+      "type": "realm",
+      "title": "凝素",
+      "col": 1,
+      "row": 0,
+      "data": {
+        "order": "第二境",
+        "core": "气凝成丝，可离体三寸，触物能觉冷暖",
+        "breakthrough": "以自身之气养筋络九日，中途断了要重来",
+        "lifespan": "九十载",
+        "rep": ""
+      }
+    },
+    {
+      "key": "r3",
+      "type": "realm",
+      "title": "洗骨",
+      "col": 2,
+      "row": 0,
+      "data": {
+        "order": "第三境",
+        "core": "骨中换髓，断骨三月可续，痛感减半",
+        "breakthrough": "断一次骨，忍住不昏过去",
+        "lifespan": "一百四十载",
+        "rep": ""
+      }
+    },
+    {
+      "key": "r4",
+      "type": "realm",
+      "title": "照渊",
+      "col": 3,
+      "row": 0,
+      "data": {
+        "order": "第四境",
+        "core": "神识初开，十丈之内的暗处看得见",
+        "breakthrough": "在极静处坐满一夜，听见自己心跳之外的第二道声音",
+        "lifespan": "二百载",
+        "rep": ""
+      }
+    },
+    {
+      "key": "r5",
+      "type": "realm",
+      "title": "通幽",
+      "col": 4,
+      "row": 0,
+      "data": {
+        "order": "第五境",
+        "core": "神可离体三丈，见幽微之物，不受墙垣所阻",
+        "breakthrough": "神识离体而不散，归来时记得自己是谁",
+        "lifespan": "三百载",
+        "rep": ""
+      }
+    },
+    {
+      "key": "r6",
+      "type": "realm",
+      "title": "化枢",
+      "col": 4,
+      "row": 1,
+      "data": {
+        "order": "第六境",
+        "core": "身与气不辨，可借外物行气，草木皆可为我手",
+        "breakthrough": "与一件旧物订契，此后它损，人亦损",
+        "lifespan": "四百五十载",
+        "rep": ""
+      }
+    },
+    {
+      "key": "r7",
+      "type": "realm",
+      "title": "承天",
+      "col": 3,
+      "row": 1,
+      "data": {
+        "order": "第七境",
+        "core": "可引天地之气为己用，一地风雨随念而动",
+        "breakthrough": "在雷雨中站满一夜不倒，任雷落在三步之内",
+        "lifespan": "七百载",
+        "rep": ""
+      }
+    },
+    {
+      "key": "r8",
+      "type": "realm",
+      "title": "御极",
+      "col": 2,
+      "row": 1,
+      "data": {
+        "order": "第八境",
+        "core": "法则在身，一域之内言出法随",
+        "breakthrough": "镇压一条地脉，亲手断它一次生机再续上",
+        "lifespan": "一千二百载",
+        "rep": ""
+      }
+    },
+    {
+      "key": "r9",
+      "type": "realm",
+      "title": "太一",
+      "col": 1,
+      "row": 1,
+      "data": {
+        "order": "第九境",
+        "core": "与天地同息，生死由己，此后再无路可循",
+        "breakthrough": "无人可教，只能自渡，渡不过便化入天地",
+        "lifespan": "三千载",
+        "rep": ""
+      }
+    },
+    {
+      "key": "rx",
+      "type": "realm",
+      "title": "劫余 · 第十重",
+      "col": 1,
+      "row": 2,
+      "data": {
+        "order": "主角专属",
+        "core": "九重圆满后被雷核劈开多出的一重，不增寿元，只增抗劫之力",
+        "breakthrough": "需先受一次雷劫而不死，再由雷核自行开口",
+        "lifespan": "不增",
+        "rep": "陈默"
+      }
+    },
+    {
+      "key": "ry",
+      "type": "realm",
+      "title": "逆数 · 第十一重",
+      "col": 2,
+      "row": 2,
+      "data": {
+        "order": "主角专属",
+        "core": "九数之外的第二重。踏入此重，天地必来补劫",
+        "breakthrough": "每次突破都会引来一次额外雷劫，躲不过，只能接",
+        "lifespan": "不增",
+        "rep": "陈默"
+      }
+    }
+  ],
+  "edges": [
+    { "from": "r1", "to": "r2", "label": "进阶" },
+    { "from": "r2", "to": "r3", "label": "进阶" },
+    { "from": "r3", "to": "r4", "label": "进阶" },
+    { "from": "r4", "to": "r5", "label": "进阶" },
+    { "from": "r5", "to": "r6", "label": "进阶" },
+    { "from": "r6", "to": "r7", "label": "进阶" },
+    { "from": "r7", "to": "r8", "label": "进阶" },
+    { "from": "r8", "to": "r9", "label": "进阶" },
+    { "from": "r9", "to": "rx", "label": "破格" },
+    { "from": "rx", "to": "ry", "label": "破格" }
+  ]
+}

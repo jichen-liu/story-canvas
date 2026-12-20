@@ -1,0 +1,178 @@
+{
+  "id": "manhunt",
+  "name": "追杀逃亡",
+  "description": "暴露到黑手浮出，十段式，用来提速",
+  "nodes": [
+    {
+      "key": "n1",
+      "type": "plot",
+      "title": "身份暴露",
+      "col": 0,
+      "row": 0,
+      "data": {
+        "kind": "追杀",
+        "goal": "把身份藏住",
+        "obstacle": "一句顺口的话说漏了",
+        "twist": "暴露出去的是他造的假身份",
+        "payoff": "顺水推舟把假身份坐实",
+        "hook": "追杀的人比他预想的早到一步",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n2",
+      "type": "plot",
+      "title": "第一波追杀",
+      "col": 1,
+      "row": 0,
+      "data": {
+        "kind": "追杀",
+        "goal": "活着脱身",
+        "obstacle": "对方把退路全封了",
+        "twist": "封退路的人自己不熟地形",
+        "payoff": "借地势反杀一个",
+        "hook": "死者的令牌指向宗门内部",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n3",
+      "type": "plot",
+      "title": "断后",
+      "col": 2,
+      "row": 0,
+      "data": {
+        "kind": "追杀",
+        "goal": "保住同行的人",
+        "obstacle": "只能留一个人断后",
+        "twist": "留下来的不是他",
+        "payoff": "主角被硬推走",
+        "hook": "留下的人说了一句暗语",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n4",
+      "type": "plot",
+      "title": "伪装过关",
+      "col": 3,
+      "row": 0,
+      "data": {
+        "kind": "追杀",
+        "goal": "混过关卡",
+        "obstacle": "关卡验的不是脸，是气息",
+        "twist": "过关要沾上别人的东西",
+        "payoff": "用最不体面的办法混过去",
+        "hook": "过关时被一个不起眼的人记住了",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n5",
+      "type": "plot",
+      "title": "荒野求生",
+      "col": 4,
+      "row": 0,
+      "data": {
+        "kind": "追杀",
+        "goal": "撑到有人接应",
+        "obstacle": "没药、没粮、伤口在烂",
+        "twist": "伤比追杀更先把人逼到绝境",
+        "payoff": "靠常识活了下来",
+        "hook": "接应的人带来的东西不对",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n6",
+      "type": "plot",
+      "title": "追兵内讧",
+      "col": 4,
+      "row": 1,
+      "data": {
+        "kind": "反转",
+        "goal": "借内讧脱身",
+        "obstacle": "内讧是演给他看的",
+        "twist": "他们要的不是人，是他身上那件东西",
+        "payoff": "主角把真东西换成假的",
+        "hook": "假东西认了主",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n7",
+      "type": "plot",
+      "title": "旧人相助",
+      "col": 3,
+      "row": 1,
+      "data": {
+        "kind": "追杀",
+        "goal": "判断来人是敌是友",
+        "obstacle": "旧人当年出卖过他",
+        "twist": "当年的出卖另有隐情",
+        "payoff": "主角只信一半，留了一半后手",
+        "hook": "旧人递来一样他以为早已烧掉的东西",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n8",
+      "type": "plot",
+      "title": "反杀追兵",
+      "col": 2,
+      "row": 1,
+      "data": {
+        "kind": "追杀",
+        "goal": "把这一波彻底了结",
+        "obstacle": "带头的那个是熟人",
+        "twist": "熟人也在被人追杀",
+        "payoff": "用对方自己的规矩杀掉对方",
+        "hook": "带头死前喊出了主角的真名",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n9",
+      "type": "plot",
+      "title": "代价",
+      "col": 1,
+      "row": 1,
+      "data": {
+        "kind": "反转",
+        "goal": "回到能喘气的地方",
+        "obstacle": "身上多了一个去不掉的印记",
+        "twist": "印记不是追杀者留的",
+        "payoff": "主角反着用印记去查源头",
+        "hook": "印记在夜里自己亮了",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n10",
+      "type": "plot",
+      "title": "黑手浮出",
+      "col": 0,
+      "row": 1,
+      "data": {
+        "kind": "卷末高潮",
+        "goal": "确认是谁下的追杀令",
+        "obstacle": "所有证据都指向最不可能的人",
+        "twist": "下令的人就在他身边",
+        "payoff": "主角知道了却先不动",
+        "hook": "第二道追杀令已经发出去了",
+        "status": "未写"
+      }
+    }
+  ],
+  "edges": [
+    { "from": "n1", "to": "n2", "label": "后续" },
+    { "from": "n2", "to": "n3", "label": "后续" },
+    { "from": "n3", "to": "n4", "label": "后续" },
+    { "from": "n4", "to": "n5", "label": "后续" },
+    { "from": "n5", "to": "n6", "label": "后续" },
+    { "from": "n6", "to": "n7", "label": "后续" },
+    { "from": "n7", "to": "n8", "label": "后续" },
+    { "from": "n8", "to": "n9", "label": "后续" },
+    { "from": "n9", "to": "n10", "label": "后续" }
+  ]
+}

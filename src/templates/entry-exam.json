@@ -1,0 +1,178 @@
+{
+  "id": "entry-exam",
+  "name": "入门考核",
+  "description": "从分场到入门的十关，适合开书前二十章",
+  "nodes": [
+    {
+      "key": "n1",
+      "type": "plot",
+      "title": "考核通知",
+      "col": 0,
+      "row": 0,
+      "data": {
+        "kind": "入门考核",
+        "goal": "拿到一个参加考核的名额",
+        "obstacle": "报名表上他的名字被人划掉了",
+        "twist": "他顺势报了最没人想去的那个场次",
+        "payoff": "躲开所有人，也躲开了所有算计",
+        "hook": "那一场的考官临时换了人",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n2",
+      "type": "plot",
+      "title": "规则矛盾",
+      "col": 1,
+      "row": 0,
+      "data": {
+        "kind": "入门考核",
+        "goal": "听懂考核规则",
+        "obstacle": "规则里有两条互相打架",
+        "twist": "矛盾是故意留的，用来筛人",
+        "payoff": "主角当众把矛盾问出来",
+        "hook": "讲规则的长老多看了他一眼",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n3",
+      "type": "plot",
+      "title": "第一关 考力",
+      "col": 2,
+      "row": 0,
+      "data": {
+        "kind": "入门考核",
+        "goal": "过关，别太显眼",
+        "obstacle": "同组的人境界比他高一头",
+        "twist": "这一关比的不是力气，是分配",
+        "payoff": "用巧劲过，成绩卡在中游",
+        "hook": "记成绩的玉牌记错了数",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n4",
+      "type": "plot",
+      "title": "第二关 考心",
+      "col": 3,
+      "row": 0,
+      "data": {
+        "kind": "入门考核",
+        "goal": "从幻境里出来",
+        "obstacle": "幻境里全是他放不下的人",
+        "twist": "幻境知道一件他不该知道的事",
+        "payoff": "他一句话让幻境自己散了",
+        "hook": "出来时有人比他早一步",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n5",
+      "type": "plot",
+      "title": "同门使坏",
+      "col": 4,
+      "row": 0,
+      "data": {
+        "kind": "入门考核",
+        "goal": "保住已经拿到的成绩",
+        "obstacle": "有人换了他的号牌",
+        "twist": "换号牌的人背后还有人",
+        "payoff": "主角当场反将，把号牌换回去",
+        "hook": "那人第二天就不见了",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n6",
+      "type": "plot",
+      "title": "暗中相助",
+      "col": 4,
+      "row": 1,
+      "data": {
+        "kind": "入门考核",
+        "goal": "弄清谁在帮他",
+        "obstacle": "所有线索都指向敌对那一方",
+        "twist": "帮他的人另有目的",
+        "payoff": "主角装作什么都没发现",
+        "hook": "对方把自己的一样东西留在了他这里",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n7",
+      "type": "plot",
+      "title": "最后一关 考命",
+      "col": 3,
+      "row": 1,
+      "data": {
+        "kind": "入门考核",
+        "goal": "活着出来",
+        "obstacle": "过关条件是放弃一个人",
+        "twist": "被放弃的人其实不会死",
+        "payoff": "主角选了最不合理的那一个",
+        "hook": "考官把他的选择单独记了下来",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n8",
+      "type": "plot",
+      "title": "结果公布",
+      "col": 2,
+      "row": 1,
+      "data": {
+        "kind": "入门考核",
+        "goal": "拿到该拿的名次",
+        "obstacle": "名次被人为改低",
+        "twist": "改的人留了破绽",
+        "payoff": "主角当众要求复核",
+        "hook": "复核的人数对不上，少了一个",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n9",
+      "type": "plot",
+      "title": "归属之争",
+      "col": 1,
+      "row": 1,
+      "data": {
+        "kind": "入门考核",
+        "goal": "决定跟谁",
+        "obstacle": "几个长老当众争人",
+        "twist": "最想要他的人是最不该要他的",
+        "payoff": "一句话把所有人都挡回去",
+        "hook": "被拒的那个长老笑了",
+        "status": "未写"
+      }
+    },
+    {
+      "key": "n10",
+      "type": "plot",
+      "title": "入院之后",
+      "col": 0,
+      "row": 1,
+      "data": {
+        "kind": "日常",
+        "goal": "先把身份稳住",
+        "obstacle": "被分到最差的院子",
+        "twist": "差是因为那院子出过事",
+        "payoff": "主角正好要这个清静",
+        "hook": "墙上有上一个住客留下的字",
+        "status": "未写"
+      }
+    }
+  ],
+  "edges": [
+    { "from": "n1", "to": "n2", "label": "后续" },
+    { "from": "n2", "to": "n3", "label": "后续" },
+    { "from": "n3", "to": "n4", "label": "后续" },
+    { "from": "n4", "to": "n5", "label": "后续" },
+    { "from": "n5", "to": "n6", "label": "后续" },
+    { "from": "n6", "to": "n7", "label": "后续" },
+    { "from": "n7", "to": "n8", "label": "后续" },
+    { "from": "n8", "to": "n9", "label": "后续" },
+    { "from": "n9", "to": "n10", "label": "后续" }
+  ]
+}

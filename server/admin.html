@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>中转站管理 · Story Canvas</title>
+    <style>
+      :root {
+        --bg: #f4f6fb;
+        --card: rgba(255, 255, 255, 0.86);
+        --line: rgba(24, 39, 75, 0.08);
+        --ink: #1c2333;
+        --sub: #6b7488;
+        --brand: #3b6ef6;
+        --brand-soft: rgba(59, 110, 246, 0.1);
+        --ok: #1f9d63;
+        --warn: #c9821a;
+        --bad: #d4453c;
+        --radius: 14px;
+        --shadow: 0 10px 30px rgba(24, 39, 75, 0.08);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font: 14px/1.6 -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(1200px 600px at 10% -10%, #e5edff 0%, transparent 60%),
+          radial-gradient(900px 500px at 100% 0%, #eef7f2 0%, transparent 55%),
+          var(--bg);
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
+      header.top { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+      .logo {
+        width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+        background: linear-gradient(135deg, #4b7bff, #7aa4ff); color: #fff; font-weight: 700; font-size: 18px;
+        box-shadow: 0 8px 18px rgba(59, 110, 246, 0.28);
+      }
+      h1 { font-size: 19px; margin: 0; letter-spacing: 0.2px; }
+      .sub { color: var(--sub); font-size: 12.5px; margin: 2px 0 0; }
+      .grow { flex: 1; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); backdrop-filter: blur(14px); padding: 20px;
+      }
+      .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+      .stat { padding: 16px 18px; }
+      .stat .k { color: var(--sub); font-size: 12.5px; }
+      .stat .v { font-size: 22px; font-weight: 650; margin-top: 4px; letter-spacing: 0.3px; }
+      .stat .v small { font-size: 12px; font-weight: 500; color: var(--sub); margin-left: 4px; }
+      .panel-title { font-size: 14px; font-weight: 650; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+      .panel-title .tag { font-size: 11px; font-weight: 500; color: var(--sub); background: rgba(24,39,75,.05); padding: 2px 8px; border-radius: 99px; }
+      .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+      .field { display: flex; flex-direction: column; gap: 6px; }
+      .field > span { font-size: 12px; color: var(--sub); }
+      input, select {
+        height: 36px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line);
+        background: rgba(255,255,255,.9); color: var(--ink); font-size: 13.5px; outline: none; min-width: 130px;
+        transition: border-color .15s, box-shadow .15s;
+      }
+      input:focus, select:focus { border-color: rgba(59,110,246,.5); box-shadow: 0 0 0 3px var(--brand-soft); }
+      button {
+        height: 36px; padding: 0 16px; border-radius: 9px; border: 1px solid transparent; cursor: pointer;
+        background: var(--brand); color: #fff; font-size: 13.5px; font-weight: 600; letter-spacing: .2px;
+        transition: transform .08s, box-shadow .15s, background .15s;
+      }
+      button:hover { box-shadow: 0 6px 16px rgba(59,110,246,.28); }
+      button:active { transform: translateY(1px); }
+      button.ghost { background: rgba(255,255,255,.85); border-color: var(--line); color: var(--ink); font-weight: 500; }
+      button.ghost:hover { box-shadow: var(--shadow); }
+      button.mini { height: 27px; padding: 0 10px; font-size: 12px; border-radius: 7px; font-weight: 500; }
+      button.danger { color: var(--bad); }
+      .out { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .code-chip {
+        font-family: 'JetBrains Mono', Consolas, monospace; font-size: 13px; letter-spacing: .5px;
+        background: var(--brand-soft); color: #2a56c6; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+        border: 1px dashed rgba(59,110,246,.35);
+      }
+      table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+      th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+      th { color: var(--sub); font-weight: 500; font-size: 12px; }
+      td.code { font-family: Consolas, monospace; letter-spacing: .4px; white-space: nowrap; }
+      .bar { width: 108px; height: 6px; border-radius: 99px; background: rgba(24,39,75,.07); overflow: hidden; }
+      .bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #4b7bff, #7aa4ff); }
+      .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 2px 9px; border-radius: 99px; }
+      .pill.ok { background: rgba(31,157,99,.1); color: var(--ok); }
+      .pill.empty { background: rgba(201,130,26,.12); color: var(--warn); }
+      .pill.disabled, .pill.expired { background: rgba(212,69,60,.1); color: var(--bad); }
+      .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+      .muted { color: var(--sub); }
+      .empty { text-align: center; color: var(--sub); padding: 28px 0; }
+      .toast {
+        position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(16px);
+        background: rgba(28,35,51,.94); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 13px;
+        opacity: 0; pointer-events: none; transition: all .22s ease;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .gate {
+        position: fixed; inset: 0; background: rgba(244,246,251,.78); backdrop-filter: blur(6px);
+        display: grid; place-items: center; z-index: 20;
+      }
+      .gate .card { width: 360px; }
+      .gate p { color: var(--sub); font-size: 12.5px; margin: 6px 0 16px; }
+      .gate input { width: 100%; }
+      .gate .row { margin-top: 12px; }
+      @media (max-width: 860px) {
+        .cards { grid-template-columns: repeat(2, 1fr); }
+        table { display: block; overflow-x: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="logo">SC</div>
+        <div>
+          <h1>中转站管理</h1>
+          <p class="sub">生成激活码、看用量、随时停用</p>
+        </div>
+        <div class="grow"></div>
+        <button class="ghost" id="refreshBtn">刷新</button>
+        <button class="ghost" id="logoutBtn">换令牌</button>
+      </header>
+
+      <section class="cards">
+        <div class="card stat"><div class="k">激活码总数</div><div class="v" id="statTotal">-</div></div>
+        <div class="card stat"><div class="k">仍可用的码</div><div class="v" id="statActive">-</div></div>
+        <div class="card stat"><div class="k">累计消耗</div><div class="v" id="statUsed">-<small>万 tokens</small></div></div>
+        <div class="card stat"><div class="k">今日请求</div><div class="v" id="statToday">-</div></div>
+      </section>
+
+      <section class="card" style="margin-bottom:18px">
+        <h2 class="panel-title">生成激活码 <span class="tag">额度按 token 计</span></h2>
+        <div class="row">
+          <label class="field"><span>数量</span><input id="inCount" type="number" min="1" max="200" value="1" /></label>
+          <label class="field"><span>每个额度（万 tokens）</span><input id="inQuota" type="number" min="1" value="100" /></label>
+          <label class="field"><span>备注（买家/渠道）</span><input id="inNote" placeholder="如：淘宝首单" /></label>
+          <label class="field"><span>有效期（天，0 为永久）</span><input id="inDays" type="number" min="0" value="0" /></label>
+          <button id="createBtn">生成</button>
+        </div>
+        <div class="out" id="createdOut"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="panel-title">
+          激活码
+          <span class="tag" id="listCount">0 个</span>
+          <div class="grow"></div>
+          <input id="searchInput" placeholder="搜索激活码 / 备注" style="min-width:220px" />
+        </h2>
+        <table>
+          <thead>
+            <tr>
+              <th>激活码</th>
+              <th>剩余 / 总额</th>
+              <th>状态</th>
+              <th>备注</th>
+              <th>最近使用</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="codeBody">
+            <tr><td colspan="6" class="empty">加载中…</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="gate" id="gate">
+      <div class="card">
+        <h2 class="panel-title">输入管理令牌</h2>
+        <p>就是服务端 config.json 里的 adminToken（或启动时打印的那串）。</p>
+        <input id="tokenInput" type="password" placeholder="adminToken" />
+        <div class="row"><button id="tokenBtn" style="width:100%">进入管理</button></div>
+      </div>
+    </div>
+
+    <script>
+      const TOKEN_KEY = 'story-canvas-relay-admin'
+      let token = sessionStorage.getItem(TOKEN_KEY) || ''
+
+      const $ = (id) => document.getElementById(id)
+      const wan = (n) => (Number(n || 0) / 10000).toFixed(Number(n) >= 10000000 ? 0 : 1)
+
+      function toast(text) {
+        const el = $('toast')
+        el.textContent = text
+        el.classList.add('show')
+        clearTimeout(toast.timer)
+        toast.timer = setTimeout(() => el.classList.remove('show'), 1800)
+      }
+
+      function timeText(ts) {
+        if (!ts) return '—'
+        const d = new Date(ts)
+        const p = (n) => String(n).padStart(2, '0')
+        return `${d.getMonth() + 1}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
+      }
+
+      async function api(path, options = {}) {
+        const res = await fetch(path, {
+          ...options,
+          headers: { 'Content-Type': 'application/json', 'x-admin-token': token, ...(options.headers || {}) }
+        })
+        const text = await res.text()
+        let data = null
+        try { data = text ? JSON.parse(text) : null } catch (_e) { data = null }
+        if (!res.ok) {
+          const message = (data && data.error && data.error.message) || `请求失败（${res.status}）`
+          const err = new Error(message)
+          err.status = res.status
+          throw err
+        }
+        return data
+      }
+
+      function statusPill(status) {
+        const map = { ok: ['ok', '可用'], empty: ['empty', '额度用完'], disabled: ['disabled', '已停用'], expired: ['expired', '已过期'] }
+        const [cls, text] = map[status] || ['disabled', status]
+        return `<span class="pill ${cls}">${text}</span>`
+      }
+
+      function renderCodes(codes) {
+        $('listCount').textContent = `${codes.length} 个`
+        const body = $('codeBody')
+        if (!codes.length) {
+          body.innerHTML = '<tr><td colspan="6" class="empty">还没有激活码，先在上面生成一批</td></tr>'
+          return
+        }
+        body.innerHTML = codes
+          .map((rec) => {
+            const percent = rec.quota > 0 ? Math.min(100, Math.round((rec.used / rec.quota) * 100)) : 100
+            return `<tr>
+              <td class="code" title="点击复制" data-copy="${rec.code}">${rec.code}</td>
+              <td>
+                <div>${wan(rec.remaining)} / ${wan(rec.quota)} 万</div>
+                <div class="bar" style="margin-top:6px"><i style="width:${percent}%"></i></div>
+              </td>
+              <td>${statusPill(rec.status)}</td>
+              <td class="muted">${rec.note ? escapeHtml(rec.note) : '—'}</td>
+              <td class="muted">${timeText(rec.lastUsedAt)}</td>
+              <td>
+                <div class="actions">
+                  <button class="ghost mini" data-act="topup" data-code="${rec.code}">+10万</button>
+                  <button class="ghost mini" data-act="reset" data-code="${rec.code}">重置用量</button>
+                  <button class="ghost mini" data-act="toggle" data-code="${rec.code}">${rec.disabled ? '启用' : '停用'}</button>
+                  <button class="ghost mini danger" data-act="delete" data-code="${rec.code}">删除</button>
+                </div>
+              </td>
+            </tr>`
+          })
+          .join('')
+      }
+
+      function escapeHtml(text) {
+        return String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+      }
+
+      async function loadAll() {
+        try {
+          const [stats, list] = await Promise.all([api('/admin/api/stats'), api(`/admin/api/codes?q=${encodeURIComponent($('searchInput').value)}`)])
+          $('statTotal').textContent = stats.total
+          $('statActive').textContent = stats.active
+          $('statUsed').innerHTML = `${wan(stats.totalUsed)}<small>万 tokens</small>`
+          $('statToday').textContent = stats.todayRequests
+          renderCodes(list.codes || [])
+          $('gate').style.display = 'none'
+        } catch (err) {
+          if (err.status === 401) {
+            $('gate').style.display = 'grid'
+            $('tokenInput').focus()
+          } else {
+            toast(err.message)
+          }
+        }
+      }
+
+      async function createCodes() {
+        const payload = {
+          count: Number($('inCount').value) || 1,
+          quotaWan: Number($('inQuota').value) || 0,
+          note: $('inNote').value.trim(),
+          days: Number($('inDays').value) || 0
+        }
+        if (payload.quotaWan <= 0) return toast('额度要大于 0')
+        try {
+          const res = await api('/admin/api/codes/create', { method: 'POST', body: JSON.stringify(payload) })
+          const codes = (res.created || []).map((rec) => rec.code)
+          $('createdOut').innerHTML = codes
+            .map((code) => `<span class="code-chip" data-copy="${code}">${code}</span>`)
+            .join('')
+          toast(`已生成 ${codes.length} 个激活码，点一下即可复制`)
+          loadAll()
+        } catch (err) {
+          toast(err.message)
+        }
+      }
+
+      async function act(button) {
+        const code = button.dataset.code
+        const type = button.dataset.act
+        if (type === 'delete' && !confirm(`确定删除 ${code}？删除后买家会立刻用不了。`)) return
+        const map = {
+          topup: { path: '/admin/api/codes/topup', body: { code, addWan: 10 } },
+          reset: { path: '/admin/api/codes/reset', body: { code } },
+          toggle: { path: '/admin/api/codes/toggle', body: { code, disabled: button.textContent.trim() === '停用' } },
+          delete: { path: '/admin/api/codes/delete', body: { code } }
+        }
+        const job = map[type]
+        try {
+          await api(job.path, { method: 'POST', body: JSON.stringify(job.body) })
+          toast(type === 'topup' ? '已充值 10 万 tokens' : '已处理')
+          loadAll()
+        } catch (err) {
+          toast(err.message)
+        }
+      }
+
+      document.addEventListener('click', (event) => {
+        const copyTarget = event.target.closest('[data-copy]')
+        if (copyTarget) {
+          navigator.clipboard.writeText(copyTarget.dataset.copy).then(
+            () => toast('已复制'),
+            () => toast('复制失败，请手动选中')
+          )
+          return
+        }
+        const actionBtn = event.target.closest('[data-act]')
+        if (actionBtn) act(actionBtn)
+      })
+
+      $('tokenBtn').addEventListener('click', () => {
+        token = $('tokenInput').value.trim()
+        if (!token) return
+        sessionStorage.setItem(TOKEN_KEY, token)
+        loadAll()
+      })
+      $('tokenInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') $('tokenBtn').click()
+      })
+      $('logoutBtn').addEventListener('click', () => {
+        token = ''
+        sessionStorage.removeItem(TOKEN_KEY)
+        $('gate').style.display = 'grid'
+      })
+      $('refreshBtn').addEventListener('click', loadAll)
+      $('createBtn').addEventListener('click', createCodes)
+      let searchTimer = null
+      $('searchInput').addEventListener('input', () => {
+        clearTimeout(searchTimer)
+        searchTimer = setTimeout(loadAll, 260)
+      })
+
+      if (!token) {
+        $('gate').style.display = 'grid'
+      } else {
+        loadAll()
+      }
+    </script>
+  </body>
+</html>
