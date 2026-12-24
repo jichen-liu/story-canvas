@@ -4,7 +4,11 @@
   "private": true,
   "description": "本地优先的网文策划工作台：无限画布 + 设定圣经 + AI 写正文",
   "author": "Story Canvas",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jichen-liu/story-canvas.git"
+  },
   "main": "electron/main.cjs",
   "scripts": {
     "build": "vite build",

@@ -1,8 +1,8 @@
 node_modules/
 dist/
 release/
-server/config.json
-server/data/
+# 中转服务与激活码后台为独立私有项目，不随客户端开源
+server/
 *.log
 npm-debug.log*
 .env
